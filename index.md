@@ -29,11 +29,12 @@ title: OpenBrainPad
 />
 
 <!-- ===== 最新トピック（内容は都度差し替える） ===== -->
+<!-- 文言とカードの表示は日付で切り替わる（.vitepress/config.ts の head のスクリプトと、style.css の「最新トピック」） -->
 <a class="obp-topic" href="https://www.morikita.co.jp/books/mid/085941" target="_blank" rel="noopener">
   <img class="obp-topic-thumb" src="https://www.morikita.co.jp/storage/images/cvr/085941cvr.jpg" alt="深層学習による物体検出入門 YOLOの基礎から実装まで" loading="lazy" />
   <div class="obp-topic-body">
     <div class="obp-featured-label obp-topic-label">最新トピック</div>
-    <p class="obp-topic-title">書籍『深層学習による物体検出入門 YOLOの基礎から実装まで』が出版されます</p>
+    <p class="obp-topic-title">書籍『深層学習による物体検出入門 YOLOの基礎から実装まで』が<span class="obp-topic-before">出版されます</span><span class="obp-topic-after">出版されました</span></p>
     <p class="obp-topic-desc">ブレインパッドのデータサイエンティストが共著者の1人です。2027年1月・森北出版。</p>
   </div>
   <span class="obp-topic-link">詳しく見る →</span>

@@ -478,6 +478,12 @@ html, body {
   .obp-topic-link { display: none; }
 }
 
+/* 日付による切り替え。印は .vitepress/config.ts の head のスクリプトが付ける */
+.obp-topic-after { display: none; }
+html[data-topic-published] .obp-topic-before { display: none; }
+html[data-topic-published] .obp-topic-after { display: inline; }
+html[data-topic-ended] .obp-topic { display: none; }
+
 /* ===== Main Content ===== */
 .obp-main {
   max-width: 1120px;
