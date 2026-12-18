@@ -385,6 +385,105 @@ html, body {
   .obp-featured-thumb { width: 100%; height: 160px; }
 }
 
+/* ===== 最新トピック（トップに置く小さめのカード。内容は都度差し替える） ===== */
+/* ロゴのオレンジを差し色にして、青いカードの中でほどよく目立たせる */
+.obp-topic {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 1120px;
+  margin: 16px auto 0;
+  padding: 18px 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(251, 146, 60, 0.16), transparent 40%),
+    linear-gradient(135deg, #fff7ed 0%, #ffffff 65%);
+  border: 1.5px solid #fed7aa;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none !important;
+  color: var(--color-text) !important;
+  transition: all var(--transition);
+}
+
+.obp-topic::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f97316, #f59e0b);
+}
+
+.obp-topic:hover {
+  box-shadow: 0 8px 28px rgba(249, 115, 22, 0.18);
+  border-color: #fdba74;
+  transform: translateY(-2px);
+}
+
+/* 表紙は少し傾けて置き、ホバーでまっすぐにする */
+.obp-topic-thumb {
+  width: 60px;
+  height: 78px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(124, 45, 18, 0.25);
+  transform: rotate(-4deg);
+  transition: transform var(--transition);
+}
+
+.obp-topic:hover .obp-topic-thumb { transform: rotate(0deg) scale(1.04); }
+
+.obp-topic-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.obp-topic .obp-topic-label {
+  margin-bottom: 6px;
+  color: #c2410c;
+  background: rgba(249, 115, 22, 0.12);
+  border-color: rgba(249, 115, 22, 0.3);
+}
+
+.obp-topic-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #9a3412;
+  line-height: 1.5;
+}
+
+.obp-topic-desc {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #78716c;
+  line-height: 1.6;
+}
+
+.obp-topic-link {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ea580c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obp-topic-thumb,
+  .obp-topic:hover .obp-topic-thumb { transform: none; }
+}
+
+@media (max-width: 600px) {
+  .obp-topic { padding: 14px 16px; gap: 14px; }
+  .obp-topic-link { display: none; }
+}
+
+/* 日付による切り替え。印は .vitepress/config.ts の head のスクリプトが付ける */
+.obp-topic-after { display: none; }
+html[data-topic-published] .obp-topic-before { display: none; }
+html[data-topic-published] .obp-topic-after { display: inline; }
+html[data-topic-ended] .obp-topic { display: none; }
+
 /* ===== Main Content ===== */
 .obp-main {
   max-width: 1120px;

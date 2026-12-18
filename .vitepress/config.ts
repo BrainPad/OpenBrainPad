@@ -33,6 +33,14 @@ export default defineConfig({
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap', rel: 'stylesheet' }],
+    // 最新トピック（index.md の .obp-topic）を日付で切り替える。
+    // 画面を描く前に <html> に印を付け、style.css の「最新トピック」の指定が表示を選ぶ（切り替えがちらつかない）。
+    // 2027-01-26 0時（日本時間）から「出版されました」に変え、2027-04-01 0時からカードを隠す。
+    ['script', {}, `(function () {
+      var now = Date.now(), html = document.documentElement;
+      if (now >= Date.parse('2027-01-26T00:00:00+09:00')) html.setAttribute('data-topic-published', '');
+      if (now >= Date.parse('2027-04-01T00:00:00+09:00')) html.setAttribute('data-topic-ended', '');
+    })();`],
     // Google Analytics 4 — 測定IDを GA4 プロパティの値に差し替えてください
     ['script', { async: '', src: 'https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX' }],
     ['script', {}, `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');`],
