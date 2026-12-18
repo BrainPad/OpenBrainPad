@@ -28,6 +28,17 @@ title: OpenBrainPad
   linkText="note で読む"
 />
 
+<!-- ===== 最新トピック（内容は都度差し替える） ===== -->
+<a class="obp-topic" href="https://www.morikita.co.jp/books/mid/085941" target="_blank" rel="noopener">
+  <img class="obp-topic-thumb" src="https://www.morikita.co.jp/storage/images/cvr/085941cvr.jpg" alt="深層学習による物体検出入門 YOLOの基礎から実装まで" loading="lazy" />
+  <div class="obp-topic-body">
+    <div class="obp-featured-label obp-topic-label">最新トピック</div>
+    <p class="obp-topic-title">書籍『深層学習による物体検出入門 YOLOの基礎から実装まで』が出版されます</p>
+    <p class="obp-topic-desc">ブレインパッドのデータサイエンティストが共著者の1人です。2027年1月・森北出版。</p>
+  </div>
+  <span class="obp-topic-link">詳しく見る →</span>
+</a>
+
 <!-- ===== MAIN CONTENT ===== -->
 <div class="obp-main">
 
@@ -132,6 +143,14 @@ title: OpenBrainPad
       />
     </div>
     <div class="obp-books-row">
+      <ContentCard
+        title="深層学習による物体検出入門 YOLOの基礎から実装まで"
+        url="https://www.morikita.co.jp/books/mid/085941"
+        image="https://www.morikita.co.jp/storage/images/cvr/085941cvr.jpg"
+        description="YOLOの仕組みと進化を理解し、新しいモデルを自ら読み解く力を身につける1冊。深層学習の基礎から、モデルの設計思想、実装までを体系的に解説。2027年1月・森北出版。"
+        source="book"
+        author="野村昌弘・田村幹太・唐堂由其"
+      />
       <ContentCard
         title="先輩データサイエンティストからの指南書 ―実務で生き抜くためのエンジニアリングスキル"
         url="https://gihyo.jp/book/2025/978-4-297-15100-3"
