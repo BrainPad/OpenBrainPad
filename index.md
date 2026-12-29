@@ -3,137 +3,158 @@ layout: page
 title: OpenBrainPad
 ---
 
+<div class="obp-top">
+
+<!-- カードを足したら npm run og:update を実行する（サムネイルの対応表を更新） -->
+
 <!-- ===== HERO ===== -->
-<div class="obp-hero">
-  <div class="obp-hero-inner">
-    <a href="https://twitter.com/hashtag/OpenBP" target="_blank" rel="noopener" class="obp-hero-badge">#OpenBP プロジェクト</a>
-    <img src="/logo-hero.png" alt="OpenBrainPad" class="obp-hero-logo" />
-    <p class="obp-hero-desc">
-      ブレインパッドの「中身」をもっと詳しく知ってもらうため、研修資料、勉強会、文化について発信する。<br>
-      ブレインパッドをもっとオープンにしていくプロジェクトです。
-    </p>
+<header class="obp-hero">
+  <div class="obp-wrap">
+    <h1 class="obp-hero-logo"><MotionLogo /></h1>
+    <p class="obp-hero-desc">ブレインパッドの「中身」をもっと詳しく<span class="obp-phrase">知ってもらうため、</span>研修資料、勉強会、文化について発信する。<br>ブレインパッドをもっとオープンにしていくプロジェクトです。</p>
     <div class="obp-hero-actions">
-      <a href="#materials" class="obp-btn-primary">📃 資料を見る</a>
-      <a href="#podcast" class="obp-btn-secondary">🎙 Podcast を聴く</a>
+      <a href="#materials" class="obp-btn obp-btn-open">資料を見る</a>
+      <a href="#podcast" class="obp-btn obp-btn-listen">Podcast を聴く</a>
+      <a href="https://x.com/hashtag/OpenBP" target="_blank" rel="noopener" class="obp-hashtag" aria-label="X で #OpenBP の投稿を見る"><svg class="obp-hashtag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span class="obp-hashtag-text">#OpenBP</span></a>
     </div>
   </div>
-</div>
+</header>
 
-<!-- ===== FEATURED ARTICLE ===== -->
-<FeaturedCard
-  url="https://note.com/ysdyt/n/n46160f3348fe"
-  title='社内の神資料を公開するプロジェクト "OpenBrainPad"（#OpenBP）を始めます'
-  description="OpenBrainPad プロジェクトの発足背景と目的を説明した記事。&#10;なぜ社内資料を外部公開するのか、その想いと経緯をまとめています。"
-  author="吉田勇太 (@yutatatatata)"
-  linkText="note で読む"
-/>
-
-<!-- ===== 最新トピック（内容は都度差し替える） ===== -->
-<!-- 文言とカードの表示は日付で切り替わる（.vitepress/config.ts の head のスクリプトと、style.css の「最新トピック」） -->
-<a class="obp-topic" href="https://www.morikita.co.jp/books/mid/085941" target="_blank" rel="noopener">
-  <img class="obp-topic-thumb" src="https://www.morikita.co.jp/storage/images/cvr/085941cvr.jpg" alt="深層学習による物体検出入門 YOLOの基礎から実装まで" loading="lazy" />
-  <div class="obp-topic-body">
-    <div class="obp-featured-label obp-topic-label">最新トピック</div>
-    <p class="obp-topic-title">書籍『深層学習による物体検出入門 YOLOの基礎から実装まで』が<span class="obp-topic-before">出版されます</span><span class="obp-topic-after">出版されました</span></p>
-    <p class="obp-topic-desc">ブレインパッドのデータサイエンティストが共著者の1人です。2027年1月・森北出版。</p>
+<!-- ===== イベントカレンダー ===== -->
+<section class="obp-events" id="events">
+  <div class="obp-wrap">
+    <div class="ev-inner">
+      <h2 class="obp-h2">イベントカレンダー</h2>
+      <p class="obp-lead">社外の方が参加できるイベントの予定です。イベントを選ぶと、内容と参加方法が表示されます。</p>
+      <!-- イベントの追加・変更は .vitepress/theme/data/events.ts を書き換える -->
+      <EventCalendar />
+      <div class="ev-about">
+        <div>
+          <h3>公開b2bとは</h3>
+          <p>データサイエンティスト集団が、ふだんの社内勉強会「b2b（brainpad to brainpad）」を社外に公開する新企画です。毎月第3木曜に開催予定で、各回の内容はこのカレンダーでお知らせします。</p>
+        </div>
+        <div>
+          <h3>公開b2b 参加時のお願い</h3>
+          <ul>
+            <li>入室前にZoomの表示名をニックネーム等に変えていただくことをおすすめします。</li>
+            <li>録画・録音・スクリーンショットはご遠慮ください。</li>
+            <li>ハラスメントや荒らし行為があった場合は、退出いただくことがあります。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
-  <span class="obp-topic-link">詳しく見る →</span>
-</a>
+</section>
 
-<!-- ===== MAIN CONTENT ===== -->
-<div class="obp-main">
+<!-- ===== お知らせ ===== -->
+<section class="obp-news">
+  <div class="obp-wrap">
+    <div class="obp-news-grid">
+      <!-- 最新トピック（内容は都度差し替える） -->
+      <!-- 文言とカードの表示は日付で切り替わる（.vitepress/config.ts の head のスクリプトと、style.css の「最新トピック」） -->
+      <a class="obp-topic" href="https://www.morikita.co.jp/books/mid/085941" target="_blank" rel="noopener">
+        <span class="obp-topic-label">最新トピック</span>
+        <span class="obp-topic-row">
+          <img class="obp-topic-thumb" src="https://www.morikita.co.jp/storage/images/cvr/085941cvr.jpg" alt="深層学習による物体検出入門 YOLOの基礎から実装まで" loading="lazy" />
+          <span class="obp-topic-body">
+            <span class="obp-topic-title">書籍『深層学習による物体検出入門 YOLOの基礎から実装まで』が<span class="obp-topic-before">出版されます</span><span class="obp-topic-after">出版されました</span></span>
+            <span class="obp-topic-desc">ブレインパッドのデータサイエンティストが共著者の1人です。<span class="obp-phrase">2027年1月・森北出版。</span></span>
+            <span class="obp-topic-link">詳しく見る</span>
+          </span>
+        </span>
+      </a>
+      <!-- プロジェクト発足記事 -->
+      <a class="obp-origin" href="https://note.com/ysdyt/n/n46160f3348fe" target="_blank" rel="noopener">
+        <span class="obp-origin-label">プロジェクト発足記事</span>
+        <span class="obp-origin-title">社内の神資料を公開するプロジェクト "OpenBrainPad"（#OpenBP）を始めます</span>
+        <span class="obp-origin-meta"><span>吉田勇太 (@yutatatatata)</span><span class="obp-origin-link">note で読む</span></span>
+      </a>
+    </div>
+  </div>
+</section>
 
-  <!-- ===== MATERIALS ===== -->
-  <section class="obp-section" id="materials">
-    <div class="obp-section-header">
-      <span class="obp-section-icon">📃</span>
-      <div class="obp-section-meta">
-        <h2 class="obp-section-title">資料公開</h2>
-        <p class="obp-section-desc">データサイエンティストが社内向けに作成した講座資料を公開しています。</p>
-      </div>
+<!-- ===== 資料公開 ===== -->
+<section class="obp-section obp-band obp-materials" id="materials">
+  <div class="obp-wrap obp-section-head">
+    <h2 class="obp-h2">資料公開</h2>
+    <p class="obp-lead">データサイエンティストが社内向けに作成した講座資料を公開しています。</p>
+  </div>
+  <div class="obp-wrap obp-sorter">
+    <ContentCard
+      title="分析の基礎（モデリング）"
+      url="https://speakerdeck.com/brainpadpr/basics-of-analysis-modeling"
+      description="データ分析における基礎的なモデリングの考え方を体系的に解説。実務で必要な思考プロセスを習得できます。"
+      source="speakerdeck"
+    />
+    <ContentCard
+      title="データハンドリングのための SQL"
+      url="https://speakerdeck.com/brainpadpr/sql-for-data-handling"
+      description="データ分析業務で必要なSQL知識を体系的にまとめた講座資料。SELECT文から複雑な集計・結合まで。"
+      source="speakerdeck"
+    />
+    <ContentCard
+      title="「因果関係」をとらえるために"
+      url="https://speakerdeck.com/brainpadpr/to-grasp-causal-relationship"
+      description="相関と因果の違いから、因果推論の基礎的な考え方までをわかりやすく解説した入門資料。"
+      source="speakerdeck"
+    />
+    <ContentCard
+      title="Git ハンズオン研修"
+      url="https://speakerdeck.com/brainpadpr/git-hands-on"
+      description="バージョン管理ツール Git の基本操作を実際に手を動かしながら学べるハンズオン形式の研修資料。"
+      source="speakerdeck"
+    />
+    <ContentCard
+      title="基礎統計学 / Basic of Statistics"
+      url="https://speakerdeck.com/brainpadpr/basic-of-statistics"
+      description="データサイエンスに必要な統計学の基礎を体系的に学べる講座資料。確率・分布・検定まで網羅。"
+      source="speakerdeck"
+    />
+    <ContentCard
+      title="効果検証・因果推論 / Impact Evaluation · Causal Inference"
+      url="https://speakerdeck.com/brainpadpr/effect-verification-causal-inference"
+      description="A/Bテスト・傾向スコア・差分の差分法など、実務での効果検証手法を体系的に解説。"
+      source="speakerdeck"
+    />
+    <ContentCard
+      title="数理最適化 / Mathematical Optimization"
+      url="https://speakerdeck.com/brainpadpr/mathematical-optimization"
+      description="線形計画・組み合わせ最適化など、業務で活かせる数理最適化の基礎から応用まで解説。"
+      source="speakerdeck"
+    />
+    <ContentCard
+      title="LLM・生成AI研修 / Large Language Model · Generative AI"
+      url="https://speakerdeck.com/brainpadpr/large-language-modelgenerative-ai"
+      description="大規模言語モデルと生成AIの仕組み・業務活用のポイントを解説した最新の研修資料。"
+      source="speakerdeck"
+    />
+  </div>
+  <!-- メディア掲載 -->
+  <div class="obp-wrap obp-press">
+    <div class="obp-press-head">
+      <h3 class="obp-h3">メディア掲載</h3>
+      <p class="obp-press-note">基礎統計学資料がメディアに取り上げられました。</p>
     </div>
-    <div class="obp-grid obp-grid-wide">
+    <div class="obp-list obp-list-lead obp-press-list">
       <ContentCard
-        title="分析の基礎（モデリング）"
-        url="https://speakerdeck.com/brainpadpr/basics-of-analysis-modeling"
-        description="データ分析における基礎的なモデリングの考え方を体系的に解説。実務で必要な思考プロセスを習得できます。"
-        source="speakerdeck"
-      />
-      <ContentCard
-        title="データハンドリングのための SQL"
-        url="https://speakerdeck.com/brainpadpr/sql-for-data-handling"
-        description="データ分析業務で必要なSQL知識を体系的にまとめた講座資料。SELECT文から複雑な集計・結合まで。"
-        source="speakerdeck"
-      />
-      <ContentCard
-        title="「因果関係」をとらえるために"
-        url="https://speakerdeck.com/brainpadpr/to-grasp-causal-relationship"
-        description="相関と因果の違いから、因果推論の基礎的な考え方までをわかりやすく解説した入門資料。"
-        source="speakerdeck"
-      />
-      <ContentCard
-        title="Git ハンズオン研修"
-        url="https://speakerdeck.com/brainpadpr/git-hands-on"
-        description="バージョン管理ツール Git の基本操作を実際に手を動かしながら学べるハンズオン形式の研修資料。"
-        source="speakerdeck"
-      />
-      <ContentCard
-        title="基礎統計学 / Basic of Statistics"
-        url="https://speakerdeck.com/brainpadpr/basic-of-statistics"
-        description="データサイエンスに必要な統計学の基礎を体系的に学べる講座資料。確率・分布・検定まで網羅。"
-        source="speakerdeck"
-      />
-      <ContentCard
-        title="効果検証・因果推論 / Impact Evaluation · Causal Inference"
-        url="https://speakerdeck.com/brainpadpr/effect-verification-causal-inference"
-        description="A/Bテスト・傾向スコア・差分の差分法など、実務での効果検証手法を体系的に解説。"
-        source="speakerdeck"
-      />
-      <ContentCard
-        title="数理最適化 / Mathematical Optimization"
-        url="https://speakerdeck.com/brainpadpr/mathematical-optimization"
-        description="線形計画・組み合わせ最適化など、業務で活かせる数理最適化の基礎から応用まで解説。"
-        source="speakerdeck"
-      />
-      <ContentCard
-        title="LLM・生成AI研修 / Large Language Model · Generative AI"
-        url="https://speakerdeck.com/brainpadpr/large-language-modelgenerative-ai"
-        description="大規模言語モデルと生成AIの仕組み・業務活用のポイントを解説した最新の研修資料。"
-        source="speakerdeck"
+        title="新卒向け「統計学の基礎」100ページ超　SaaS企業が無料で資料公開"
+        url="https://www.itmedia.co.jp/news/articles/2309/20/news057.html"
+        description="ITmedia NEWS にて、OpenBrainPad プロジェクトで公開している統計学・機械学習の社内研修資料が紹介されました。"
+        source="media"
+        author="ITmedia NEWS"
       />
     </div>
-    <!-- メディア掲載 -->
-    <div class="obp-media-mention">
-      <div class="obp-media-mention-label">📰 メディア掲載 — 基礎統計学資料が各メディアに取り上げられました</div>
-      <div class="obp-grid obp-media-grid">
-        <ContentCard
-          title="データリテラシーUP！初歩から学ぶ統計学　「数字」を意思決定に役立てる"
-          url="https://reskill.nikkei.com/article/DGXZQOLM186AC0Y4A111C2000000/"
-          description="日経リスキリング「ガチです！無料学習委員会」にて、ブレインパッドの基礎統計学資料が統計を学べる無料コンテンツのひとつとして紹介されました。100ページ超の充実した内容が評価されています。"
-          source="media"
-          author="日経リスキリング"
-        />
-        <ContentCard
-          title="新卒向け「統計学の基礎」100ページ超　SaaS企業が無料で資料公開"
-          url="https://www.itmedia.co.jp/news/articles/2309/20/news057.html"
-          description="ITmedia NEWS にて、OpenBrainPad プロジェクトで公開している統計学・機械学習の社内研修資料が紹介されました。"
-          source="media"
-          author="ITmedia NEWS"
-        />
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== BOOK ===== -->
-  <section class="obp-section" id="book">
-    <div class="obp-section-header">
-      <span class="obp-section-icon">📖</span>
-      <div class="obp-section-meta">
-        <h2 class="obp-section-title">書籍出版</h2>
-        <p class="obp-section-desc">ブレインパッドのデータサイエンティストが執筆した書籍を紹介します。</p>
-      </div>
+<!-- ===== 書籍出版 ===== -->
+<section class="obp-section" id="book">
+  <div class="obp-wrap">
+    <div class="obp-section-head">
+      <h2 class="obp-h2">書籍出版</h2>
+      <p class="obp-lead">ブレインパッドのデータサイエンティストが執筆した書籍を紹介します。</p>
     </div>
-    <div class="obp-book-blog-featured">
+    <div class="obp-list obp-list-lead">
       <ContentCard
         title="【書籍出版記念】執筆陣が語る「指南書」の裏側"
         url="https://blog.brainpad.co.jp/entry/2025/09/10/150042"
@@ -143,7 +164,7 @@ title: OpenBrainPad
         author="BrainPad Blog"
       />
     </div>
-    <div class="obp-books-row">
+    <div class="obp-shelf">
       <ContentCard
         title="深層学習による物体検出入門 YOLOの基礎から実装まで"
         url="https://www.morikita.co.jp/books/mid/085941"
@@ -193,18 +214,17 @@ title: OpenBrainPad
         author="韮原祐介"
       />
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== STUDY ===== -->
-  <section class="obp-section" id="study">
-    <div class="obp-section-header">
-      <span class="obp-section-icon">📚</span>
-      <div class="obp-section-meta">
-        <h2 class="obp-section-title">社内勉強会 b2b</h2>
-        <p class="obp-section-desc">brainpad to brainpad — 社員同士が知識・経験を共有する社内勉強会の公開資料です。</p>
-      </div>
+<!-- ===== 社内勉強会 b2b ===== -->
+<section class="obp-section obp-band" id="study">
+  <div class="obp-wrap">
+    <div class="obp-section-head">
+      <h2 class="obp-h2">社内勉強会 b2b <span class="obp-h2-sub">brainpad to brainpad</span></h2>
+      <p class="obp-lead">社員同士が知識・経験を共有する社内勉強会の公開資料です。</p>
     </div>
-    <div class="obp-grid obp-grid-b2b-featured">
+    <div class="obp-list obp-list-lead">
       <ContentCard
         title="2023年 社内勉強会 b2b まとめ記事"
         url="https://note.com/nash_efp/n/n8b8a2661beab"
@@ -219,7 +239,7 @@ title: OpenBrainPad
         source="spreadsheet"
       />
     </div>
-    <div class="obp-grid obp-b2b-main-grid">
+    <div class="obp-list">
       <ContentCard
         title="拡散モデルの原理紹介"
         url="https://speakerdeck.com/brainpadpr/kuo-san-moderunoyuan-li-shao-jie"
@@ -305,28 +325,23 @@ title: OpenBrainPad
         source="speakerdeck"
       />
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== PODCAST ===== -->
-  <section class="obp-section" id="podcast">
-    <div class="obp-section-header">
-      <span class="obp-section-icon">🎙</span>
-      <div class="obp-section-meta">
-        <h2 class="obp-section-title">白金鉱業.FM</h2>
-        <p class="obp-section-desc">BrainPad 社のデータサイエンティスト有志メンバーがアツいと感じていることを自由に話すポッドキャストです。</p>
-        <div class="obp-podcast-stats">
-          <div class="obp-podcast-stat"><span class="obp-podcast-stat-num"><PodcastCount /></span><span class="obp-podcast-stat-label">エピソード</span></div>
-          <div class="obp-podcast-stat"><span class="obp-podcast-stat-num">2019</span><span class="obp-podcast-stat-label">年〜配信中</span></div>
-        </div>
-        <p class="obp-section-note">※ こちらはブレインパッド組織に関するエピソードを中心に抜粋して掲載しています。全エピソードは公式サイトからご確認ください。</p>
-        <div class="obp-section-links">
-          <a class="obp-section-link" href="https://shirokane-kougyou.github.io" target="_blank" rel="noopener">🌐 公式サイト</a>
-          <a class="obp-section-link" href="https://podcasts.apple.com/jp/podcast/%E7%99%BD%E9%87%91%E9%89%B1%E6%A5%AD-fm/id1479033656" target="_blank" rel="noopener">🍎 Apple Podcasts</a>
-          <a class="obp-section-link" href="https://open.spotify.com/show/4iVxMiLaAmz6e7Mv0yTRCk" target="_blank" rel="noopener">💚 Spotify</a>
-        </div>
+<!-- ===== 白金鉱業.FM ===== -->
+<section class="obp-section obp-podcast" id="podcast">
+  <div class="obp-wrap">
+    <div class="obp-section-head">
+      <h2 class="obp-h2">白金鉱業.FM</h2>
+      <p class="obp-lead">BrainPad 社のデータサイエンティスト有志メンバーがアツいと感じていることを自由に話すポッドキャストです。</p>
+      <p class="obp-facts"><span class="obp-fact"><span class="obp-fact-num"><PodcastCount /></span>エピソード</span><span class="obp-fact"><span class="obp-fact-num">2019</span>年〜配信中</span></p>
+      <div class="obp-listen">
+        <a class="obp-btn obp-btn-listen" href="https://shirokane-kougyou.github.io" target="_blank" rel="noopener">公式サイト</a>
+        <a class="obp-btn obp-btn-listen" href="https://podcasts.apple.com/jp/podcast/%E7%99%BD%E9%87%91%E9%89%B1%E6%A5%AD-fm/id1479033656" target="_blank" rel="noopener">Apple Podcasts</a>
+        <a class="obp-btn obp-btn-listen" href="https://open.spotify.com/show/4iVxMiLaAmz6e7Mv0yTRCk" target="_blank" rel="noopener">Spotify</a>
       </div>
     </div>
-    <div class="obp-grid obp-grid-b2b-featured">
+    <div class="obp-list obp-list-lead">
       <ContentCard
         title="白金鉱業.FM 2020年振り返り"
         url="https://note.com/ysdyt/n/n516d8e066618"
@@ -343,7 +358,8 @@ title: OpenBrainPad
         author="@nash_efp"
       />
     </div>
-    <div class="obp-grid obp-grid-podcast">
+    <p class="obp-note">※ こちらはブレインパッド組織に関するエピソードを中心に抜粋して掲載しています。全エピソードは公式サイトからご確認ください。</p>
+    <div class="obp-episodes">
       <ContentCard title="受託分析の歯痒さと限界、やっていて良かったこと" url="https://shirokane-kougyou.github.io/episode/85" description="受託分析業で感じるジレンマと、それでもやり続けることで得られる価値について語る回。" source="podcast" episode="85" />
       <ContentCard title="勉強会が盛んな組織を作る「b2b」の紹介 その2 〜 FY2023の勉強会を振り返る 〜" url="https://shirokane-kougyou.github.io/episode/74" description="FY2023 の社内勉強会 b2b の全容を振り返りながら、組織文化の醸成について語る回。" source="podcast" episode="74" />
       <ContentCard title="非・卒業講演　〜なぜ我々はブレインパッドを卒業しないのか〜" url="https://shirokane-kougyou.github.io/episode/69" description="なぜ長く在籍し続けるのか、その理由と働き続ける動機について本音で語る回。" source="podcast" episode="69" />
@@ -364,72 +380,51 @@ title: OpenBrainPad
       <ContentCard title="特別企画『ブレインパッドDS質問会』（前編）" url="https://shirokane-kougyou.github.io/episode/7" description="Twitter で集まった DS に関する質問に本音で答える質問会シリーズの前編。" source="podcast" episode="7" />
       <ContentCard title="Chief Data Technology Officer（CDTO）って何をする役職ですか？" url="https://shirokane-kougyou.github.io/episode/6" description="ブレインパッドの CDTO という役職の実態と、データを軸にした経営の在り方を語る回。" source="podcast" episode="6" />
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== MEETUP ===== -->
-  <section class="obp-section" id="meetup">
-    <div class="obp-section-header">
-      <span class="obp-section-icon">🤝</span>
-      <div class="obp-section-meta">
-        <h2 class="obp-section-title">ミートアップ</h2>
-        <p class="obp-section-desc">データサイエンティストをはじめとしたデータ職種、データ分析に興味のある学生向けの勉強会＆交流会「白金鉱業 Meetup」を開催しています。</p>
-        <div class="obp-podcast-stats">
-          <div class="obp-podcast-stat"><span class="obp-podcast-stat-num"><ConnpassCount /></span><span class="obp-podcast-stat-label">回開催</span></div>
-          <div class="obp-podcast-stat"><span class="obp-podcast-stat-num">2018</span><span class="obp-podcast-stat-label">年〜</span></div>
-        </div>
-      </div>
+<!-- ===== 白金鉱業 Meetup ===== -->
+<section class="obp-section obp-band" id="meetup">
+  <div class="obp-wrap">
+    <div class="obp-section-head">
+      <h2 class="obp-h2">白金鉱業 Meetup</h2>
+      <p class="obp-lead">データサイエンティストをはじめとしたデータ職種、データ分析に興味のある学生向けの勉強会＆交流会を開催しています。3〜4名のゲストが20分ずつ登壇するミートアップで、社内外のデータサイエンティストたちが集まり、最新の知見を共有・交流する場です。</p>
+      <p class="obp-facts"><span class="obp-fact"><span class="obp-fact-num"><ConnpassCount /></span>回開催</span><span class="obp-fact"><span class="obp-fact-num">2018</span>年〜</span></p>
     </div>
-    <div class="obp-meetup-card">
-      <div class="obp-meetup-info">
-        <h3>白金鉱業 Meetup</h3>
-        <p>
-          3〜4名×20分の登壇ゲストでお届けするデータサイエンス系のミートアップイベントです。<br>
-          社内外のデータサイエンティストたちが集まり、最新の知見を共有・交流する場となっています。
-        </p>
-      </div>
-      <div class="obp-meetup-format">
-        <p>
-          <strong>登壇形式</strong><br>
-          3〜4名 × 20分<br><br>
-          <strong>対象</strong><br>
-          データサイエンティストをはじめとしたデータ職種、データ分析に興味のある学生
-        </p>
-      </div>
-    </div>
-    <div class="obp-grid obp-grid-b2b-featured" style="margin-top:20px">
+    <div class="obp-list obp-list-lead">
       <ContentCard
-        title="白金鉱業 Meetup — イベント一覧・参加申し込み"
+        title="イベント一覧・参加申し込み"
         url="https://brainpad-meetup.connpass.com/"
-        description="3〜4名×20分の登壇でお届けするデータサイエンス系ミートアップ。次回イベントの日程確認・参加申し込みはこちらから。"
+        image="/meetup-logo.png"
+        description="次回イベントの日程確認・参加申し込みはこちらから。"
         source="connpass"
       />
       <ContentCard
-        title="白金鉱業 Meetup — 発表資料一覧"
+        title="発表資料一覧"
         url="https://brainpad-meetup.connpass.com/presentation/"
-        image="/meetup-slides.svg"
-        description="これまでの白金鉱業 Meetup で発表された全資料を一覧で確認できます。各回のスライドをまとめて閲覧可能です。"
+        image="/meetup-logo.png"
+        description="これまでの白金鉱業 Meetup で発表された全資料です。各回のスライドをまとめて閲覧可能です。"
         source="connpass"
       />
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== BLOG ===== -->
-  <section class="obp-section" id="blog">
-    <div class="obp-section-header">
-      <span class="obp-section-icon">✍</span>
-      <div class="obp-section-meta">
-        <h2 class="obp-section-title">メンバーブログ・登壇</h2>
-        <p class="obp-section-desc">ブレインパッドメンバーが執筆したブログ記事・外部イベントへの登壇資料をまとめています。</p>
-      </div>
+<!-- ===== メンバーブログ・登壇 ===== -->
+<section class="obp-section" id="blog">
+  <div class="obp-wrap">
+    <div class="obp-section-head">
+      <h2 class="obp-h2">メンバーブログ・登壇</h2>
+      <p class="obp-lead">ブレインパッドメンバーが執筆したブログ記事・外部イベントへの登壇資料をまとめています。</p>
     </div>
-    <div class="obp-grid">
+    <div class="obp-list">
       <ContentCard title="社内の神資料を公開するプロジェクト ＂OpenBrainPad＂（#OpenBP）を始めます" url="https://note.com/ysdyt/n/n46160f3348fe" description="OpenBrainPad プロジェクトの発足背景と目的を説明したオリジナル記事。なぜ公開するのかの理由から。" source="note" author="@yutatatatata" />
       <ContentCard title="新卒研修、振り返ってみます" url="https://note.com/mss_kid/n/n8b221359ae14" description="データサイエンティストとしての新卒研修を終えて、学びと感想をリアルに振り返った記事。" source="note" author="@mss_kid" />
       <ContentCard title="自社の新卒研修でコンペみたいな演習があったのでエキサイティングにした" url="https://marupippi.hatenablog.jp/entry/make_training_exciting" description="新卒研修の分析演習を Kaggle コンペ風にアレンジして盛り上げた実践レポート。" source="blog" author="@marupippi22" />
       <ContentCard title="データサイエンティスト見習い 新卒1年目が終わる" url="https://pira-nino.hatenablog.com/entry/2019/04/28/%E3%83%87%E3%83%BC%E3%82%BF%E3%82%B5%E3%82%A4%E3%82%A8%E3%83%B3%E3%83%86%E3%82%A3%E3%82%B9%E3%83%88%E8%A6%8B%E7%BF%92%E3%81%84_%E6%96%B0%E5%8D%921%E5%B9%B4%E7%9B%AE%E3%81%8C%E7%B5%82%E3%82%8F" description="DS 新卒1年目を終えてのリアルな振り返りと成長の記録。" source="blog" author="@nino_pira" />
       <ContentCard title="株式会社ブレインパッドに転職しました" url="https://moepy-stats.hatenablog.com/entry/2019/04/25/jobchange" description="データサイエンスの道へ転職し、ブレインパッドに入社したときのリアルな記事。" source="blog" author="@moepy_stats" />
       <ContentCard title="下町データサイエンティスト 新卒2年目が終わる" url="https://pira-nino.hatenablog.com/entry/end_2nd_fresh_year_shitamachi_ds" description="DS 新卒2年目を終えての振り返り。1年目との変化と新たな気づきを記録。" source="blog" author="@nino_pira" />
-<ContentCard title="データサイエンス企業の新卒って、どんな人？" url="https://note.com/abtm81/n/n3eb5d251d5f1" description="ブレインパッド新卒 DS のリアルな姿を紹介。どんな人が集まり、どんな環境か。" source="note" />
+      <ContentCard title="データサイエンス企業の新卒って、どんな人？" url="https://note.com/abtm81/n/n3eb5d251d5f1" description="ブレインパッド新卒 DS のリアルな姿を紹介。どんな人が集まり、どんな環境か。" source="note" />
       <ContentCard title="機械学習を「社会実装」するということ" url="https://speakerdeck.com/moepy_stats/social-implementation-of-machine-learning" description="機械学習を実際のビジネスに実装する際のリアルな課題と向き合い方を発表した登壇資料。" source="speakerdeck" author="@moepy_stats" />
       <ContentCard title="新時代の新卒データサイエンティスト研修の全貌" url="https://www.medi-08-data-06.work/entry/newcomer_trainig" description="ブレインパッドの新卒 DS 研修の内容と設計思想を詳しく紹介した記事。" source="blog" author="@medi_data0826" />
       <ContentCard title="機械学習を「社会実装」するということ 2022年版" url="https://speakerdeck.com/moepy_stats/social-implementation-of-machine-learning-2022" description="2022年にアップデートした、機械学習の社会実装に関する登壇資料の最新版。" source="speakerdeck" author="@moepy_stats" />
@@ -437,69 +432,45 @@ title: OpenBrainPad
       <ContentCard title="周南公立大学でデータ分析の講義をしてきました" url="https://note.com/nash_efp/n/ne78b7fbcb94a" description="大学での外部講義レポート。学生にデータ分析を伝えた経験と気づきをまとめた記事。" source="note" author="@nash_efp" />
       <ContentCard title="青山学院大学でデータ分析の講義をしてきました" url="https://note.com/nash_efp/n/n35c79874f954" description="青山学院大学での講義レポート。データ分析の魅力を学生に伝えた記録。" source="note" author="@nash_efp" />
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== SPONSOR ===== -->
-  <section class="obp-section" id="sponsor">
-    <div class="obp-section-header">
-      <span class="obp-section-icon">🏆</span>
-      <div class="obp-section-meta">
-        <h2 class="obp-section-title">スポンサー開催</h2>
-        <p class="obp-section-desc">ブレインパッドが外部イベントのスポンサーとして支援した活動です。</p>
-      </div>
+<!-- ===== スポンサー開催 ===== -->
+<section class="obp-section" id="sponsor">
+  <div class="obp-wrap">
+    <div class="obp-section-head">
+      <h2 class="obp-h2">スポンサー開催</h2>
+      <p class="obp-lead">ブレインパッドが、外部のイベントやプロジェクトをスポンサーとして支援した活動です。</p>
     </div>
-    <div class="obp-grid">
+    <div class="obp-list">
+      <ContentCard
+        title="福岡未踏的人材発掘・育成プロジェクト"
+        url="https://www.brainpad.co.jp/news/2026/07/28/25518"
+        image="https://www.brainpad.co.jp/corp-bin/wordpress/wp-content/uploads/2026/07/OGP-scaled.png"
+        description="ブレインパッドが唯一のゴールドスポンサーとして参画しました。マルチモーダル VLM と衛星画像・地理空間データを題材にした2つの開発課題を提示し、若手クリエイターのプロトタイプ開発を支援する取り組みです。"
+        source="news"
+      />
       <ContentCard
         title="BrainPad Programming Contest 2025（AHC046）"
         url="https://atcoder.jp/contests/ahc046"
+        image-fit="contain"
         description="ブレインパッドが AtCoder Heuristic Contest 046 のスポンサーを務めました。数理最適化を題材にしたヒューリスティックコンテスト。1位賞金 10万円。"
         source="competitive"
         author="AtCoder Heuristic Contest"
       />
     </div>
-  </section>
-
-</div>
-
-<div class="obp-recruit-banner">
-  <svg class="obp-recruit-bg-svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <circle cx="80"  cy="60"  r="5" fill="rgba(165,180,252,0.18)"/>
-    <circle cx="140" cy="100" r="8" fill="rgba(129,140,248,0.14)"/>
-    <circle cx="60"  cy="160" r="4" fill="rgba(165,180,252,0.2)"/>
-    <circle cx="200" cy="80"  r="6" fill="rgba(99,102,241,0.2)"/>
-    <circle cx="160" cy="200" r="5" fill="rgba(165,180,252,0.15)"/>
-    <circle cx="40"  cy="280" r="7" fill="rgba(129,140,248,0.12)"/>
-    <circle cx="240" cy="300" r="4" fill="rgba(165,180,252,0.18)"/>
-    <circle cx="100" cy="340" r="6" fill="rgba(99,102,241,0.15)"/>
-    <line x1="80"  y1="60"  x2="140" y2="100" stroke="rgba(165,180,252,0.12)" stroke-width="1.5"/>
-    <line x1="140" y1="100" x2="60"  y2="160" stroke="rgba(165,180,252,0.1)"  stroke-width="1.5"/>
-    <line x1="140" y1="100" x2="200" y2="80"  stroke="rgba(165,180,252,0.12)" stroke-width="1.5"/>
-    <line x1="60"  y1="160" x2="160" y2="200" stroke="rgba(165,180,252,0.08)" stroke-width="1.5"/>
-    <line x1="160" y1="200" x2="240" y2="300" stroke="rgba(165,180,252,0.1)"  stroke-width="1.5"/>
-    <g transform="translate(860, 60)" opacity="0.18">
-      <rect x="0"   y="200" width="40" height="100" rx="4" fill="#818cf8"/>
-      <rect x="55"  y="140" width="40" height="160" rx="4" fill="#6366f1"/>
-      <rect x="110" y="80"  width="40" height="220" rx="4" fill="#818cf8"/>
-      <rect x="165" y="120" width="40" height="180" rx="4" fill="#a5b4fc"/>
-      <rect x="220" y="50"  width="40" height="250" rx="4" fill="#6366f1"/>
-      <rect x="275" y="100" width="40" height="200" rx="4" fill="#818cf8"/>
-    </g>
-    <polyline points="880,370 930,320 990,340 1050,270 1110,295 1170,240 1200,260" fill="none" stroke="rgba(165,180,252,0.15)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="880"  cy="370" r="4" fill="rgba(165,180,252,0.2)"/>
-    <circle cx="930"  cy="320" r="4" fill="rgba(165,180,252,0.2)"/>
-    <circle cx="990"  cy="340" r="4" fill="rgba(165,180,252,0.2)"/>
-    <circle cx="1050" cy="270" r="4" fill="rgba(165,180,252,0.2)"/>
-    <circle cx="1110" cy="295" r="4" fill="rgba(165,180,252,0.2)"/>
-    <circle cx="1170" cy="240" r="4" fill="rgba(165,180,252,0.2)"/>
-    <circle cx="1080" cy="70"  r="5" fill="rgba(165,180,252,0.18)"/>
-    <circle cx="1140" cy="40"  r="4" fill="rgba(129,140,248,0.14)"/>
-    <circle cx="1160" cy="130" r="6" fill="rgba(165,180,252,0.16)"/>
-    <line x1="1080" y1="70"  x2="1140" y2="40"  stroke="rgba(165,180,252,0.1)"  stroke-width="1.5"/>
-    <line x1="1140" y1="40"  x2="1160" y2="130" stroke="rgba(165,180,252,0.1)"  stroke-width="1.5"/>
-    <line x1="1080" y1="70"  x2="1160" y2="130" stroke="rgba(165,180,252,0.08)" stroke-width="1.5"/>
-  </svg>
-  <div class="obp-recruit-inner">
-    <h2 class="obp-recruit-title">We are hiring!!</h2>
-    <a href="https://www.brainpad.co.jp/recruit/" target="_blank" rel="noopener" class="obp-recruit-btn">採用情報を見る →</a>
   </div>
+</section>
+
+<!-- ===== 採用 ===== -->
+<section class="obp-recruit">
+  <div class="obp-wrap obp-recruit-inner">
+    <img class="obp-recruit-logo" src="/logo-hero.png" alt="" width="1024" height="221" loading="lazy" />
+    <div class="obp-recruit-body">
+      <h2 class="obp-recruit-title">We are hiring!!</h2>
+      <a href="https://www.brainpad.co.jp/recruit/" target="_blank" rel="noopener" class="obp-btn obp-btn-open obp-btn-large obp-recruit-btn">採用情報を見る<span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
 </div>

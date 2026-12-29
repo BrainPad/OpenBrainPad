@@ -9,7 +9,7 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', href: '/OpenBrainPad/favicon.jpg', type: 'image/jpeg' }],
-    ['meta', { name: 'theme-color', content: '#2563eb' }],
+    ['meta', { name: 'theme-color', content: '#ffffff' }],
 
     // OGP (Open Graph)
     ['meta', { property: 'og:type',        content: 'website' }],
@@ -46,44 +46,32 @@ export default defineConfig({
     ['script', {}, `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');`],
   ],
 
+  // イベントカレンダーが、ビルドした日時を最初の表示に使う
+  vite: {
+    define: { __OBP_BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
+  },
+
   themeConfig: {
     logo: '/logo-hero.png',
     siteTitle: false,
 
     nav: [
-      { text: '📃 資料公開', link: '/#materials' },
-      { text: '📖 書籍', link: '/#book' },
-      { text: '📚 社内勉強会', link: '/#study' },
-      { text: '🎙 Podcast', link: '/#podcast' },
-      { text: '🤝 Meetup', link: '/#meetup' },
-      { text: '✍ ブログ・登壇', link: '/#blog' },
+      { text: 'イベント', link: '/#events' },
+      { text: '資料公開', link: '/#materials' },
+      { text: '書籍', link: '/#book' },
+      { text: '社内勉強会', link: '/#study' },
+      { text: 'Podcast', link: '/#podcast' },
+      { text: 'Meetup', link: '/#meetup' },
+      { text: 'ブログ・登壇', link: '/#blog' },
     ],
 
     socialLinks: [
-      { icon: 'twitter', link: 'https://twitter.com/Open_BrainPad' },
+      { icon: 'x', link: 'https://x.com/Open_BrainPad', ariaLabel: 'X' },
     ],
-
-    search: {
-      provider: 'local',
-      options: {
-        locales: {
-          root: {
-            translations: {
-              button: { buttonText: '検索', buttonAriaLabel: '検索' },
-              modal: {
-                noResultsText: '検索結果がありません',
-                resetButtonTitle: 'クリア',
-                footer: { selectText: '選択', navigateText: '移動', closeText: '閉じる' },
-              },
-            },
-          },
-        },
-      },
-    },
 
     footer: {
       message: 'ブレインパッド社のデータサイエンティスト有志による情報発信プロジェクト',
-      copyright: '© OpenBrainPad | <a href="https://twitter.com/Open_BrainPad" target="_blank">@Open_BrainPad</a>',
+      copyright: '© OpenBrainPad | <a href="https://x.com/Open_BrainPad" target="_blank">@Open_BrainPad</a>',
     },
   },
 })
