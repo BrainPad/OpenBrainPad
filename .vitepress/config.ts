@@ -60,7 +60,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'x', link: 'https://twitter.com/Open_BrainPad', ariaLabel: 'X' },
+      { icon: 'x', link: 'https://x.com/Open_BrainPad', ariaLabel: 'X' },
     ],
 
     search: {
@@ -83,7 +83,7 @@ export default defineConfig({
 
     footer: {
       message: 'ブレインパッド社のデータサイエンティスト有志による情報発信プロジェクト',
-      copyright: '© OpenBrainPad | <a href="https://twitter.com/Open_BrainPad" target="_blank">@Open_BrainPad</a>',
+      copyright: '© OpenBrainPad | <a href="https://x.com/Open_BrainPad" target="_blank">@Open_BrainPad</a>',
     },
   },
 })
