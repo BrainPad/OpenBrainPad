@@ -216,7 +216,7 @@ onMounted(async () => {
         </div>
       </div>
       <div class="obp-card-body">
-        <p class="obp-card-title">{{ title }}</p>
+        <p class="obp-card-title"><span>{{ title }}</span></p>
         <p v-if="author" class="obp-card-author">{{ author }}</p>
         <p v-if="description" class="obp-card-desc">{{ description }}</p>
       </div>
@@ -226,7 +226,7 @@ onMounted(async () => {
     <template v-else-if="isPodcast">
       <p class="obp-ep"><span class="obp-ep-prefix">ep.</span>{{ episode }}</p>
       <div class="obp-card-body">
-        <p class="obp-card-title">{{ title }}</p>
+        <p class="obp-card-title"><span>{{ title }}</span></p>
         <p v-if="description" class="obp-card-desc">{{ description }}</p>
         <p v-if="author" class="obp-card-author">{{ author }}</p>
       </div>
@@ -252,7 +252,7 @@ onMounted(async () => {
         />
       </div>
       <div class="obp-card-body">
-        <p class="obp-card-title">{{ title }}</p>
+        <p class="obp-card-title"><span>{{ title }}</span></p>
         <p v-if="description" class="obp-card-desc">{{ description }}</p>
         <p class="obp-card-meta">
           <span class="obp-card-source">{{ sourceConfig.label }}</span>

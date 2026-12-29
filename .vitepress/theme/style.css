@@ -17,6 +17,11 @@
 
   --obp-font-body: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
 
+  /* ホバーの動き: ボタンは速く、カードはゆっくり */
+  --obp-move-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --obp-move: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --obp-line: 2px; /* 文字リンクの下線の太さ */
+
   /* VitePress overrides */
   --vp-font-family-base: var(--obp-font-body);
   --vp-c-brand-1: var(--obp-orange-text);
@@ -130,10 +135,10 @@ html, body {
 }
 
 .VPFooter a {
+  --obp-line: 1px;
+  padding-bottom: 1px;
   color: var(--obp-ink) !important;
-  text-decoration: underline;
-  text-decoration-color: var(--obp-orange);
-  text-underline-offset: 3px;
+  text-decoration: none !important;
 }
 
 /* ===== Scrollbar ===== */
@@ -255,7 +260,23 @@ html, body {
   font-size: 0.95rem;
   line-height: 1.3;
   color: var(--obp-ink);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  position: relative;
+  top: 0;
+  transition: background-color var(--obp-move-fast), top var(--obp-move-fast);
+}
+
+/* 浮いた分だけ、下に当たり判定を足す */
+.obp-btn::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 2px;
+}
+
+.obp-btn > span {
+  position: relative;
+  left: 0;
+  transition: left var(--obp-move-fast);
 }
 
 .obp-btn-open { background: var(--obp-orange); }
@@ -330,6 +351,7 @@ html, body {
   margin-left: 12px;
   font-weight: 700;
   font-size: 0.9rem;
+  line-height: 1.6;
   text-decoration: none !important;
 }
 
@@ -340,15 +362,26 @@ html, body {
   fill: currentColor;
 }
 
-.obp-hashtag-text {
-  text-decoration: underline;
-  text-decoration-color: var(--obp-orange);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
+/* 下線つきの文字リンク: ホバーで線が右へ抜け、左から引き直される */
+.obp-hashtag-text,
+.obp-topic-link,
+.obp-origin-link,
+.VPFooter a {
+  background: linear-gradient(var(--obp-orange), var(--obp-orange)) no-repeat left bottom / 100% var(--obp-line);
 }
 
-.obp-hashtag:hover .obp-hashtag-text {
-  text-decoration-color: var(--obp-ink);
+.obp-hashtag:hover .obp-hashtag-text,
+.obp-topic:hover .obp-topic-link,
+.obp-origin:hover .obp-origin-link,
+.VPFooter a:hover {
+  animation: obp-line 0.3s;
+}
+
+@keyframes obp-line {
+  0% { background-size: 100% var(--obp-line); background-position: right bottom; }
+  48% { background-size: 0 var(--obp-line); background-position: right bottom; }
+  52% { background-size: 0 var(--obp-line); background-position: left bottom; }
+  100% { background-size: 100% var(--obp-line); background-position: left bottom; }
 }
 
 /* ----- お知らせ ----- */
@@ -400,9 +433,9 @@ html[data-topic-ended] .obp-topic { display: none; }
 }
 
 /* 表紙は少し傾けて置き、ホバーでまっすぐにする */
-.obp-topic-thumb { transform: rotate(-4deg); transition: transform 0.2s ease; }
+.obp-topic-thumb { transform: rotate(-4deg); transition: transform var(--obp-move); }
 .obp-topic:hover .obp-topic-thumb,
-.obp-topic:focus-visible .obp-topic-thumb { transform: rotate(0deg); }
+.obp-topic:focus-visible .obp-topic-thumb { transform: rotate(0deg) scale(1.05); }
 
 .obp-topic-body,
 .obp-topic-title,
@@ -430,13 +463,7 @@ html[data-topic-ended] .obp-topic { display: none; }
   margin-top: 8px;
   font-size: 0.82rem;
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--obp-orange);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
 }
-
-.obp-topic:hover .obp-topic-link { text-decoration-color: var(--obp-ink); }
 
 /* プロジェクト発足記事 */
 .obp-origin {
@@ -464,19 +491,6 @@ html[data-topic-ended] .obp-topic { display: none; }
 .obp-origin-link {
   font-weight: 700;
   color: var(--obp-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--obp-orange);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.obp-origin:hover .obp-origin-link { text-decoration-color: var(--obp-ink); }
-
-.obp-card:hover .obp-card-title {
-  text-decoration: underline;
-  text-decoration-color: var(--obp-orange);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
 }
 
 /* ----- ContentCard の共通部分 ----- */
@@ -497,6 +511,15 @@ html[data-topic-ended] .obp-topic { display: none; }
   line-height: 1.45;
   word-break: auto-phrase;
 }
+
+/* ホバーでオレンジの下線が左から伸びる */
+.obp-card-title span {
+  padding-bottom: 3px;
+  background: linear-gradient(var(--obp-orange), var(--obp-orange)) no-repeat left bottom / 0 2px;
+  transition: background-size var(--obp-move);
+}
+
+.obp-card:hover .obp-card-title span { background-size: 100% 2px; }
 
 .obp-card-desc {
   margin-top: 6px !important;
@@ -524,6 +547,7 @@ html[data-topic-ended] .obp-topic { display: none; }
   position: relative;
   overflow: hidden;
   background: var(--obp-board);
+  transition: box-shadow var(--obp-move);
 }
 
 .obp-card-thumb-img {
@@ -531,6 +555,17 @@ html[data-topic-ended] .obp-topic { display: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.obp-card-thumb-img,
+.obp-card-fallback {
+  transition: transform var(--obp-move);
+}
+
+.obp-book-cover > * {
+  position: relative;
+  top: 0;
+  transition: top var(--obp-move);
 }
 
 /* image-fit="contain" のカード: 画像の全体を枠に収める */
@@ -952,7 +987,25 @@ html[data-topic-ended] .obp-topic { display: none; }
   .obp-recruit-title { font-size: 2rem; }
 }
 
+/* ----- ページ内リンクの移動 ----- */
+html:has(.obp-top) {
+  scroll-behavior: smooth;
+}
+
+/* ----- ホバーの動き ----- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .obp-top .obp-btn:hover { top: -2px; }
+  .obp-top .obp-btn:active { top: 0; }
+  .obp-btn:hover > span { left: 4px; }
+
+  .obp-card:hover .obp-card-thumb-img { transform: scale(1.05); }
+  .obp-card:hover .obp-card-fallback { transform: scale(1.03); }
+
+  .obp-card-book:hover .obp-book-cover > * { top: -8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .VPFooter a,
   .obp-top *,
   .obp-top *::before,
   .obp-top *::after {
