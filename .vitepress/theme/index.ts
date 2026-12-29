@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
 import ContentCard from './components/ContentCard.vue'
+import EventCalendar from './components/EventCalendar.vue'
 import FeaturedCard from './components/FeaturedCard.vue'
 import ConnpassCount from './components/ConnpassCount.vue'
 import PodcastCount from './components/PodcastCount.vue'
@@ -10,6 +11,7 @@ export default {
   ...DefaultTheme,
   enhanceApp({ app }) {
     app.component('ContentCard', ContentCard)
+    app.component('EventCalendar', EventCalendar)
     app.component('FeaturedCard', FeaturedCard)
     app.component('ConnpassCount', ConnpassCount)
     app.component('PodcastCount', PodcastCount)

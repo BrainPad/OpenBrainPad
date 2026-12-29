@@ -46,11 +46,17 @@ export default defineConfig({
     ['script', {}, `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');`],
   ],
 
+  // イベントカレンダーが、ビルドした日時を最初の表示に使う
+  vite: {
+    define: { __OBP_BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
+  },
+
   themeConfig: {
     logo: '/logo-hero.png',
     siteTitle: false,
 
     nav: [
+      { text: 'イベント', link: '/#events' },
       { text: '資料公開', link: '/#materials' },
       { text: '書籍', link: '/#book' },
       { text: '社内勉強会', link: '/#study' },

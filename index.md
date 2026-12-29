@@ -20,6 +20,32 @@ title: OpenBrainPad
   </div>
 </header>
 
+<!-- ===== イベントカレンダー ===== -->
+<section class="obp-events" id="events">
+  <div class="obp-wrap">
+    <div class="ev-inner">
+      <h2 class="obp-h2">イベントカレンダー</h2>
+      <p class="obp-lead">社外の方が参加できるイベントの予定です。イベントを選ぶと、内容と参加方法が表示されます。</p>
+      <!-- イベントの追加・変更は .vitepress/theme/data/events.ts を書き換える -->
+      <EventCalendar />
+      <div class="ev-about">
+        <div>
+          <h3>公開b2bとは</h3>
+          <p>データサイエンティスト集団が、ふだんの社内勉強会「b2b（brainpad to brainpad）」を社外に公開する新企画です。毎月第3木曜に開催予定で、各回の内容はこのカレンダーでお知らせします。</p>
+        </div>
+        <div>
+          <h3>公開b2b 参加時のお願い</h3>
+          <ul>
+            <li>入室前にZoomの表示名をニックネーム等に変えていただくことをおすすめします。</li>
+            <li>録画・録音・スクリーンショットはご遠慮ください。</li>
+            <li>ハラスメントや荒らし行為があった場合は、退出いただくことがあります。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== お知らせ ===== -->
 <section class="obp-news">
   <div class="obp-wrap">

@@ -63,6 +63,11 @@ html, body {
   font-weight: 700 !important;
 }
 
+/* ナビに「イベント」が1つ増えるぶん、タブレット幅では項目の間隔を詰める */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .VPNavBarMenuLink { padding: 0 clamp(4px, 0.85vw, 9px) !important; font-size: 12.5px !important; }
+}
+
 .VPNavBarTitle .logo {
   height: 30px !important;
   width: auto !important;
@@ -341,7 +346,321 @@ html, body {
   100% { background-size: 100% var(--obp-line); background-position: left bottom; }
 }
 
+/* ----- イベントカレンダー ----- */
+.obp-events { scroll-margin-top: 72px; }
+
+.ev-inner { padding-top: 32px; border-top: 1px solid var(--vp-c-border); }
+
+.ev-inner .obp-lead { max-width: none; }
+
+/* 凡例 */
+.ev-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.ev-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ev-key {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.ev-key.is-b2b { background: var(--obp-orange); }
+.ev-key.is-meetup { background: var(--obp-cyan); }
+.ev-key.is-tentative { background: var(--obp-paper); border: 1.5px dashed var(--obp-graphite); }
+
+/* 左にカレンダー、右に選んだイベントの内容 */
+.ev-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+  gap: 28px 36px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.ev-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 24px;
+  margin-bottom: 10px;
+}
+
+.ev-year {
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 36px;
+}
+
+.ev-tabs { display: flex; gap: 4px; }
+
+.ev-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 60px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--obp-graphite);
+  border-bottom: 3px solid transparent;
+  transition: border-color var(--obp-move-fast);
+}
+
+.ev-tab:hover { border-color: var(--vp-c-border); }
+
+.ev-tab[aria-selected=true] {
+  color: var(--obp-ink);
+  font-weight: 800;
+  border-color: var(--obp-orange);
+}
+
+.ev-dots { display: flex; gap: 3px; }
+
+.ev-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.ev-dots .is-b2b { background: var(--obp-orange); }
+.ev-dots .is-meetup { background: var(--obp-cyan); }
+
+/* カレンダー */
+.ev-cal {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-cal th {
+  padding: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--obp-graphite);
+  text-align: center;
+}
+
+.ev-cal td {
+  height: 42px;
+  padding: 3px;
+  vertical-align: top;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.ev-day {
+  display: block;
+  padding: 1px 4px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--obp-graphite);
+}
+
+.ev-cal .has-event .ev-day {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--obp-ink);
+}
+
+.ev-cal .is-today .ev-day {
+  display: inline-block;
+  vertical-align: top;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--obp-ink);
+  color: var(--obp-paper);
+}
+
+/* イベントの札 */
+.ev-tile {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+  padding: 7px 7px 8px;
+  border: 1.5px solid transparent;
+  border-radius: 5px;
+  text-align: left;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--obp-ink);
+  overflow-wrap: anywhere;
+  transition: box-shadow var(--obp-move-fast);
+}
+
+.ev-tile + .ev-tile { margin-top: 6px; }
+
+.ev-tile span { display: block; }
+
+.ev-tile-name { font-weight: 800; }
+.ev-tile-topic { font-weight: 700; }
+
+.ev-tile.is-b2b { background: var(--obp-orange); }
+.ev-tile.is-meetup { background: var(--obp-cyan); }
+.ev-tile.is-tentative { background: var(--obp-paper); border-style: dashed; }
+.ev-tile.is-tentative.is-b2b { border-color: var(--obp-orange); }
+.ev-tile.is-tentative.is-meetup { border-color: #0fa9ba; }
+
+.ev-tile.is-past {
+  background: var(--obp-board);
+  border-color: transparent;
+  color: var(--obp-graphite);
+}
+
+.ev-tile:hover { box-shadow: 0 0 0 2px var(--vp-c-border); }
+.ev-tile[aria-pressed=true] { box-shadow: 0 0 0 2px var(--obp-ink); }
+
+.obp-top button:focus-visible { outline: 3px solid var(--obp-ink) !important; outline-offset: 3px; }
+
+/* 選んだイベントの内容 */
+.ev-detail {
+  scroll-margin-top: 84px;
+  padding: 22px 24px 24px;
+  border-radius: 8px;
+  background: var(--vp-c-bg-alt);
+}
+
+.ev-kind {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ev-date {
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.obp-top .ev-date { margin-top: 8px; }
+
+.ev-date span { display: inline-block; }
+
+.obp-top .ev-headline {
+  margin-top: 12px;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.obp-top .ev-headline:first-child { margin-top: 0; }
+
+.obp-top .ev-text {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.ev-talks {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding-left: 1.2em;
+  list-style: disc;
+  font-weight: 600;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.ev-place {
+  display: grid;
+  gap: 2px;
+  margin-top: 16px !important;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--obp-paper);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.ev-place b { font-weight: 800; }
+.ev-place code { font-size: 0.8rem; word-break: break-all; }
+.ev-place small { font-size: 0.76rem; color: var(--obp-graphite); }
+
+.ev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ev-actions .obp-btn {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 0.875rem;
+}
+
+.obp-top .ev-btn-sub { background: var(--obp-paper); box-shadow: inset 0 0 0 1.5px var(--obp-ink); }
+
+.obp-top .ev-more {
+  margin-top: 16px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.ev-more a {
+  font-weight: 700;
+  padding-bottom: 2px;
+  background: linear-gradient(var(--obp-orange), var(--obp-orange)) no-repeat left bottom / 100% var(--obp-line);
+}
+
+.ev-more a:hover { animation: obp-line 0.3s; }
+
+/* 公開b2b の説明と参加時のお願い */
+.ev-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+  gap: 20px 36px;
+  margin-top: 28px;
+}
+
+.ev-about h3 {
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.ev-about p,
+.ev-about ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--obp-graphite);
+}
+
+.ev-about li { padding-left: 1em; text-indent: -1em; }
+
+.ev-about li::before { content: "・"; }
+
 /* ----- お知らせ ----- */
+.obp-news {
+  margin-top: 56px;
+}
+
 .obp-news-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -878,6 +1197,8 @@ html[data-topic-ended] .obp-topic { display: none; }
 
 @media (max-width: 960px) {
   .obp-hero .obp-wrap { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px 36px; }
+  .ev-grid,
+  .ev-about { grid-template-columns: minmax(0, 1fr); }
   .obp-recruit-inner { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .obp-recruit-logo { max-width: 520px; }
   .obp-list { grid-template-columns: minmax(0, 1fr); }
@@ -915,6 +1236,18 @@ html[data-topic-ended] .obp-topic { display: none; }
   .obp-h2-sub { display: block; margin: 4px 0 0; }
   .obp-hero-actions .obp-btn { padding: 0 15px; font-size: 0.82rem; }
   .obp-hashtag { margin-left: 2px; gap: 5px; font-size: 0.82rem; }
+
+  .ev-inner { padding-top: 22px; }
+  .ev-grid { margin-top: 12px; gap: 16px; }
+  .ev-bar { margin-bottom: 6px; gap: 0 14px; }
+  .ev-tab { min-width: 56px; min-height: 44px; padding: 0 8px; }
+  .ev-year { line-height: 44px; }
+  .ev-cal td { height: 36px; padding: 2px 2px 4px; }
+  .ev-day { padding: 0 3px; }
+  .ev-tile { padding: 5px 4px 6px 5px; border-radius: 4px; font-size: 0.74rem; }
+  .ev-detail { padding: 18px 16px 20px; }
+  .ev-date { font-size: 1.35rem; }
+  .obp-news { margin-top: 40px; }
 
   /* スライドは 1 列に。サムネイルを左に */
   .obp-sorter { grid-template-columns: minmax(0, 1fr); gap: 24px; }
