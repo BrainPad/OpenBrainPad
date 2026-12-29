@@ -13,10 +13,12 @@ const props = defineProps<{
   author?: string
   episode?: string
   image?: string
+  imageFit?: 'cover' | 'contain'
 }>()
 
 const ogImage = ref<string | null>(null)
 const imageError = ref(false)
+const imageLoaded = ref(false)
 const loading = ref(true)
 const viewCount = ref<string | null>(null)
 
@@ -25,19 +27,19 @@ const isSpeakerDeck = computed(() => props.source === 'speakerdeck')
 const isBook = computed(() => props.source === 'book')
 
 const sourceConfig = computed(() => {
-  const map: Record<string, { label: string; cls: string; fallbackBg: string; icon: string }> = {
-    speakerdeck: { label: 'Speaker Deck', cls: 'badge-speakerdeck', fallbackBg: '#e8f5e9', icon: '🎴' },
-    note:         { label: 'note',         cls: 'badge-note',        fallbackBg: '#fff8e1', icon: '✏️' },
-    qiita:        { label: 'Qiita',        cls: 'badge-qiita',       fallbackBg: '#e8f5e9', icon: '💚' },
-    zenn:         { label: 'Zenn',         cls: 'badge-zenn',        fallbackBg: '#e3f2fd', icon: '💙' },
-    brainpad:     { label: '公式ブログ',   cls: 'badge-brainpad',    fallbackBg: '#f3e5f5', icon: '🧠' },
-    blog:         { label: 'ブログ',       cls: 'badge-blog',        fallbackBg: '#fce4ec', icon: '📝' },
-    podcast:      { label: 'Podcast',      cls: 'badge-podcast',     fallbackBg: '#ede7f6', icon: '🎙' },
-    connpass:     { label: 'connpass',     cls: 'badge-connpass',    fallbackBg: '#fff3e0', icon: '🍺' },
-    media:        { label: 'メディア掲載', cls: 'badge-media',       fallbackBg: '#fef2f2', icon: '📰' },
-    book:         { label: '書籍',         cls: 'badge-book',        fallbackBg: '#f8f9fa', icon: '📖' },
-    spreadsheet:  { label: 'スプレッドシート', cls: 'badge-spreadsheet', fallbackBg: '#f0fdf4', icon: '📊' },
-    competitive:  { label: '競技プログラミング', cls: 'badge-competitive', fallbackBg: '#fff7ed', icon: '🏆' },
+  const map: Record<string, { label: string }> = {
+    speakerdeck: { label: 'Speaker Deck' },
+    note:         { label: 'note' },
+    qiita:        { label: 'Qiita' },
+    zenn:         { label: 'Zenn' },
+    brainpad:     { label: '公式ブログ' },
+    blog:         { label: 'ブログ' },
+    podcast:      { label: 'Podcast' },
+    connpass:     { label: 'connpass' },
+    media:        { label: 'メディア掲載' },
+    book:         { label: '書籍' },
+    spreadsheet:  { label: 'スプレッドシート' },
+    competitive:  { label: '競技プログラミング' },
   }
   return map[props.source] ?? map.blog
 })
@@ -177,87 +179,74 @@ onMounted(async () => {
 </script>
 
 <template>
-  <a :href="url" target="_blank" rel="noopener" :class="['obp-card', isBook ? 'obp-card-book' : '']">
+  <a
+    :href="url"
+    target="_blank"
+    rel="noopener"
+    :class="['obp-card', `obp-src-${source}`, isBook ? 'obp-card-book' : '', isPodcast ? 'obp-card-episode' : '']"
+  >
 
-    <!-- ===== 書籍: 横並びレイアウト（カバー左・情報右） ===== -->
+    <!-- ===== 書籍: 表紙と情報 ===== -->
     <template v-if="isBook">
       <div class="obp-book-cover">
         <img
           v-if="ogImage && !imageError"
           :src="ogImage"
-          :alt="title"
+          alt=""
           loading="lazy"
           @error="handleImageError"
           class="obp-book-cover-img"
         />
-        <div v-else-if="loading" class="obp-card-thumb-skeleton" style="width:100%;height:100%">
-          <span class="obp-skeleton-shimmer" />
-        </div>
-        <div v-else class="obp-book-cover-fallback">
-          <span>📖</span>
+        <div v-else-if="loading" class="obp-card-placeholder" />
+        <div v-else class="obp-book-cover-fallback" aria-hidden="true">
+          <span>{{ title }}</span>
         </div>
       </div>
       <div class="obp-card-body">
-        <div class="obp-card-top">
-          <span class="obp-source-badge" :class="sourceConfig.cls">{{ sourceConfig.label }}</span>
-        </div>
+        <p class="obp-card-title">{{ title }}</p>
+        <p v-if="author" class="obp-card-author">{{ author }}</p>
+        <p v-if="description" class="obp-card-desc">{{ description }}</p>
+      </div>
+    </template>
+
+    <!-- ===== Podcast: エピソード番号つきの曲目リスト形式 ===== -->
+    <template v-else-if="isPodcast">
+      <p class="obp-ep"><span class="obp-ep-prefix">ep.</span>{{ episode }}</p>
+      <div class="obp-card-body">
         <p class="obp-card-title">{{ title }}</p>
         <p v-if="description" class="obp-card-desc">{{ description }}</p>
-        <div class="obp-card-footer">
-          <span v-if="author" class="obp-card-author">{{ author }}</span>
-        </div>
+        <p v-if="author" class="obp-card-author">{{ author }}</p>
       </div>
     </template>
 
-    <!-- ===== Podcast: タイトル重視サムネイル ===== -->
-    <template v-else-if="isPodcast">
-      <div class="obp-card-thumbnail obp-thumb-podcast">
-        <span class="obp-podcast-wave-bg">🎙</span>
-        <span class="obp-podcast-ep-chip">ep.{{ episode }}</span>
-        <p class="obp-podcast-title-main">{{ title }}</p>
-      </div>
-      <div class="obp-card-body">
-        <div class="obp-card-top">
-          <span class="obp-source-badge" :class="sourceConfig.cls">{{ sourceConfig.label }}</span>
-        </div>
-        <p v-if="description" class="obp-card-desc obp-podcast-desc">{{ description }}</p>
-        <div class="obp-card-footer">
-          <span v-if="author" class="obp-card-author">{{ author }}</span>
-        </div>
-      </div>
-    </template>
-
-    <!-- ===== その他: OGP画像サムネイル ===== -->
+    <!-- ===== その他: OGP 画像のサムネイルと情報 ===== -->
     <template v-else>
-      <div class="obp-card-thumbnail">
+      <div class="obp-card-media">
+        <!-- 画像が出るまでは記事名の札を見せる -->
+        <div v-if="!imageLoaded" class="obp-card-fallback" aria-hidden="true">
+          <div class="obp-card-fallback-inner">
+            <span class="obp-card-fallback-title">{{ title }}</span>
+          </div>
+        </div>
         <img
           v-if="ogImage && !imageError"
           :src="ogImage"
-          :alt="title"
+          alt=""
           loading="lazy"
-          @error="imageError = true"
-          class="obp-card-thumb-img"
+          @load="imageLoaded = true"
+          @error="handleImageError"
+          :class="['obp-card-thumb-img', { 'is-loaded': imageLoaded, 'is-contain': imageFit === 'contain' }]"
         />
-        <div v-else-if="loading" class="obp-card-thumb-skeleton">
-          <span class="obp-skeleton-shimmer" />
-        </div>
-        <div v-else class="obp-card-thumb-fallback" :style="{ background: sourceConfig.fallbackBg }">
-          <span class="obp-card-thumb-icon">{{ sourceConfig.icon }}</span>
-        </div>
       </div>
       <div class="obp-card-body">
-        <div class="obp-card-top">
-          <span class="obp-source-badge" :class="sourceConfig.cls">{{ sourceConfig.label }}</span>
-          <span v-if="episode" class="obp-episode-num">#{{ episode }}</span>
-        </div>
         <p class="obp-card-title">{{ title }}</p>
         <p v-if="description" class="obp-card-desc">{{ description }}</p>
-        <div class="obp-card-footer">
+        <p class="obp-card-meta">
+          <span class="obp-card-source">{{ sourceConfig.label }}</span>
+          <span v-if="episode" class="obp-card-episode-num">#{{ episode }}</span>
           <span v-if="author" class="obp-card-author">{{ author }}</span>
-          <div class="obp-card-footer-right">
-            <span v-if="viewCount" class="obp-view-count">👀 {{ viewCount }}</span>
-          </div>
-        </div>
+          <span v-if="viewCount" class="obp-card-views">👀 {{ viewCount }}</span>
+        </p>
       </div>
     </template>
 

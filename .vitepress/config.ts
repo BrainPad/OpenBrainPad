@@ -9,7 +9,7 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', href: '/OpenBrainPad/favicon.jpg', type: 'image/jpeg' }],
-    ['meta', { name: 'theme-color', content: '#2563eb' }],
+    ['meta', { name: 'theme-color', content: '#ffffff' }],
 
     // OGP (Open Graph)
     ['meta', { property: 'og:type',        content: 'website' }],
@@ -51,16 +51,16 @@ export default defineConfig({
     siteTitle: false,
 
     nav: [
-      { text: '📃 資料公開', link: '/#materials' },
-      { text: '📖 書籍', link: '/#book' },
-      { text: '📚 社内勉強会', link: '/#study' },
-      { text: '🎙 Podcast', link: '/#podcast' },
-      { text: '🤝 Meetup', link: '/#meetup' },
-      { text: '✍ ブログ・登壇', link: '/#blog' },
+      { text: '資料公開', link: '/#materials' },
+      { text: '書籍', link: '/#book' },
+      { text: '社内勉強会', link: '/#study' },
+      { text: 'Podcast', link: '/#podcast' },
+      { text: 'Meetup', link: '/#meetup' },
+      { text: 'ブログ・登壇', link: '/#blog' },
     ],
 
     socialLinks: [
-      { icon: 'twitter', link: 'https://twitter.com/Open_BrainPad' },
+      { icon: 'x', link: 'https://twitter.com/Open_BrainPad', ariaLabel: 'X' },
     ],
 
     search: {
