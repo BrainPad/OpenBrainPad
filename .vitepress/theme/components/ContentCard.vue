@@ -9,7 +9,7 @@ const props = defineProps<{
   title: string
   url: string
   description?: string
-  source: 'speakerdeck' | 'note' | 'qiita' | 'zenn' | 'brainpad' | 'blog' | 'podcast' | 'connpass' | 'media' | 'book' | 'spreadsheet' | 'competitive'
+  source: 'speakerdeck' | 'note' | 'qiita' | 'zenn' | 'brainpad' | 'blog' | 'podcast' | 'connpass' | 'media' | 'book' | 'spreadsheet' | 'competitive' | 'news'
   author?: string
   episode?: string
   image?: string
@@ -40,6 +40,7 @@ const sourceConfig = computed(() => {
     book:         { label: '書籍' },
     spreadsheet:  { label: 'スプレッドシート' },
     competitive:  { label: '競技プログラミング' },
+    news:         { label: '当社ニュースリリース' },
   }
   return map[props.source] ?? map.blog
 })

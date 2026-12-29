@@ -423,6 +423,13 @@ title: OpenBrainPad
     </div>
     <div class="obp-list">
       <ContentCard
+        title="福岡未踏的人材発掘・育成プロジェクト"
+        url="https://www.brainpad.co.jp/news/2026/07/28/25518"
+        image="https://www.brainpad.co.jp/corp-bin/wordpress/wp-content/uploads/2026/07/OGP-scaled.png"
+        description="ブレインパッドが唯一のゴールドスポンサーとして参画しました。マルチモーダル VLM と衛星画像・地理空間データを題材にした2つの開発課題を提示し、若手クリエイターのプロトタイプ開発を支援する取り組みです。"
+        source="news"
+      />
+      <ContentCard
         title="BrainPad Programming Contest 2025（AHC046）"
         url="https://atcoder.jp/contests/ahc046"
         image-fit="contain"
