@@ -107,16 +107,9 @@ title: OpenBrainPad
   <div class="obp-wrap obp-press">
     <div class="obp-press-head">
       <h3 class="obp-h3">メディア掲載</h3>
-      <p class="obp-press-note">基礎統計学資料が各メディアに取り上げられました。</p>
+      <p class="obp-press-note">基礎統計学資料がメディアに取り上げられました。</p>
     </div>
     <div class="obp-list obp-list-lead obp-press-list">
-      <ContentCard
-        title="データリテラシーUP！初歩から学ぶ統計学　「数字」を意思決定に役立てる"
-        url="https://reskill.nikkei.com/article/DGXZQOLM186AC0Y4A111C2000000/"
-        description="日経リスキリング「ガチです！無料学習委員会」にて、ブレインパッドの基礎統計学資料が統計を学べる無料コンテンツのひとつとして紹介されました。100ページ超の充実した内容が評価されています。"
-        source="media"
-        author="日経リスキリング"
-      />
       <ContentCard
         title="新卒向け「統計学の基礎」100ページ超　SaaS企業が無料で資料公開"
         url="https://www.itmedia.co.jp/news/articles/2309/20/news057.html"
