@@ -2,6 +2,10 @@
 import { ref, onMounted, computed } from 'vue'
 import { useData } from 'vitepress'
 import { fetchOgImage } from '../composables/useOgImage'
+// サムネの対応表（npm run og:update で更新）
+import ogImageMap from '../data/og-images.json'
+
+const knownOgImages: Record<string, string> = ogImageMap
 
 const { site } = useData()
 
@@ -125,19 +129,20 @@ async function fetchSpeakerDeckViews(url: string): Promise<string | null> {
   }
 }
 
-/**
- * 書籍: OpenLibrary が 404 (cover not found) を返した場合、
- * microlink 経由の OGP にフォールバックする
- */
+let lookedUp = false
+
+/** 画像が読み込めないときは、microlink 経由の OGP を 1 回だけ試す */
 async function handleImageError() {
-  if (isBook.value && ogImage.value?.includes('openlibrary.org')) {
-    ogImage.value = null
-    const ogp = await fetchOgImage(props.url)
-    if (ogp) {
-      ogImage.value = ogp
-    } else {
-      imageError.value = true
-    }
+  if (lookedUp) {
+    imageError.value = true
+    return
+  }
+  lookedUp = true
+  const failed = ogImage.value
+  ogImage.value = null
+  const found = await fetchOgImage(props.url)
+  if (found && found !== failed) {
+    ogImage.value = found
   } else {
     imageError.value = true
   }
@@ -168,13 +173,20 @@ onMounted(async () => {
     }
   }
 
-  const tasks: Promise<void>[] = [
-    fetchOgImage(props.url).then(img => { ogImage.value = img }),
-  ]
   if (isSpeakerDeck.value) {
-    tasks.push(fetchSpeakerDeckViews(props.url).then(v => { viewCount.value = v }))
+    fetchSpeakerDeckViews(props.url).then(v => { viewCount.value = v })
   }
-  await Promise.all(tasks)
+
+  // 対応表にあれば、その画像を使う
+  const known = knownOgImages[props.url]
+  if (known) {
+    ogImage.value = known
+    loading.value = false
+    return
+  }
+
+  lookedUp = true
+  ogImage.value = await fetchOgImage(props.url)
   loading.value = false
 })
 </script>

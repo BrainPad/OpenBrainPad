@@ -5,6 +5,8 @@ title: OpenBrainPad
 
 <div class="obp-top">
 
+<!-- カードを足したら npm run og:update を実行する（サムネイルの対応表を更新） -->
+
 <!-- ===== HERO ===== -->
 <header class="obp-hero">
   <div class="obp-wrap">

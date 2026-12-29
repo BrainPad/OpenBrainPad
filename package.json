@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
-    "preview": "vitepress preview"
+    "preview": "vitepress preview",
+    "og:update": "node scripts/update-og-images.mjs"
   },
   "devDependencies": {
     "vitepress": "^1.5.0"
