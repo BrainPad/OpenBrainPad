@@ -274,10 +274,43 @@ html, body {
   line-height: 0;
 }
 
-.obp-hero-logo img {
+/* ロゴ：O と P の黒目がカーソルを追い、ときどき瞬きする。動かす画像は元のロゴに重ねる */
+.obp-logo-motion {
+  --lid: 88.37; /* 瞼がぶつかる高さ（画像の px）。白目の上から 80% の位置 */
+  position: relative;
   display: block;
   width: min(100%, 780px);
-  height: auto;
+  aspect-ratio: 1024 / 221;
+}
+
+.obp-logo-motion img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* 重ねる画像は、読み込み終わってから元のロゴと入れ替える */
+.obp-logo-motion:not(.is-ready) img:not(.obp-logo-still) { visibility: hidden; }
+.obp-logo-motion.is-ready .obp-logo-still { opacity: 0; }
+
+.obp-logo-motion .obp-logo-pupil {
+  left: calc(var(--dx, 0) * 100% / 1024);
+  top: calc(var(--dy, 0) * 100% / 221);
+  transition: left 0.16s ease-out, top 0.16s ease-out;
+}
+
+.obp-logo-motion .obp-logo-white {
+  transition: height 0.11s ease-out, top 0.11s ease-out;
+}
+
+.obp-logo-motion.is-blink .obp-logo-white {
+  top: calc(var(--lid) * 92% / 221);
+  height: 8%;
+  transition-duration: 0.07s;
 }
 
 .obp-hero-desc {
@@ -1210,7 +1243,7 @@ html[data-topic-ended] .obp-topic { display: none; }
   .obp-hero { padding: 24px 0; }
   .obp-hero .obp-wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .obp-hero-logo { grid-row: auto; }
-  .obp-hero-logo img { width: min(100%, 250px); }
+  .obp-logo-motion { width: min(100%, 250px); }
   .obp-hero-desc { font-size: 0.88rem; }
   .obp-news-grid { grid-template-columns: minmax(0, 1fr); }
   .obp-top { --band-gap: 64px; }

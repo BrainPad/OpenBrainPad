@@ -10,7 +10,7 @@ title: OpenBrainPad
 <!-- ===== HERO ===== -->
 <header class="obp-hero">
   <div class="obp-wrap">
-    <h1 class="obp-hero-logo"><img src="/logo-hero.png" alt="OpenBrainPad" width="1024" height="221" /></h1>
+    <h1 class="obp-hero-logo"><MotionLogo /></h1>
     <p class="obp-hero-desc">ブレインパッドの「中身」をもっと詳しく<span class="obp-phrase">知ってもらうため、</span>研修資料、勉強会、文化について発信する。<br>ブレインパッドをもっとオープンにしていくプロジェクトです。</p>
     <div class="obp-hero-actions">
       <a href="#materials" class="obp-btn obp-btn-open">資料を見る</a>
