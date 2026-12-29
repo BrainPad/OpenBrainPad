@@ -63,24 +63,6 @@ export default defineConfig({
       { icon: 'x', link: 'https://x.com/Open_BrainPad', ariaLabel: 'X' },
     ],
 
-    search: {
-      provider: 'local',
-      options: {
-        locales: {
-          root: {
-            translations: {
-              button: { buttonText: '検索', buttonAriaLabel: '検索' },
-              modal: {
-                noResultsText: '検索結果がありません',
-                resetButtonTitle: 'クリア',
-                footer: { selectText: '選択', navigateText: '移動', closeText: '閉じる' },
-              },
-            },
-          },
-        },
-      },
-    },
-
     footer: {
       message: 'ブレインパッド社のデータサイエンティスト有志による情報発信プロジェクト',
       copyright: '© OpenBrainPad | <a href="https://x.com/Open_BrainPad" target="_blank">@Open_BrainPad</a>',

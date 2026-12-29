@@ -80,49 +80,6 @@ html, body {
   max-width: 100%;
 }
 
-/* ===== Search button (nav) ===== */
-.VPNavBarSearch .DocSearch-Button {
-  background: transparent !important;
-  border: 0 !important;
-  color: var(--obp-ink) !important;
-}
-
-@media (min-width: 768px) {
-  .VPNavBarSearch .DocSearch-Button {
-    background: var(--obp-board) !important;
-    border-radius: 999px !important;
-    padding: 0 16px !important;
-    min-width: 180px !important;
-    height: 36px !important;
-    font-weight: 700 !important;
-  }
-}
-
-.VPNavBarSearch .DocSearch-Button:hover {
-  background: #dde2e2 !important;
-}
-
-.VPNavBarSearch .DocSearch-Button .DocSearch-Search-Icon,
-.VPNavBarSearch .DocSearch-Button .vpi-search {
-  color: var(--obp-ink) !important;
-}
-
-.VPNavBarSearch .DocSearch-Button .DocSearch-Button-Placeholder {
-  color: var(--obp-ink) !important;
-}
-
-.VPNavBarSearch kbd,
-.VPNavBarSearch .DocSearch-Button-Key {
-  background: #ffffff !important;
-  border: 0 !important;
-  color: var(--obp-graphite) !important;
-}
-
-.VPLocalSearchBox {
-  --vp-local-search-highlight-bg: rgba(255, 107, 46, 0.22);
-  --vp-local-search-highlight-text: #000000;
-}
-
 /* ===== Footer ===== */
 .VPFooter {
   background: var(--obp-paper) !important;
